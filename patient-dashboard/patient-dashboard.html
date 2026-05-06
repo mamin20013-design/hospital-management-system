@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patient Dashboard — MediCore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient-dashboard.css"/>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- LOGOUT MODAL (fix: index.html 404 se bachne ke liye) -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box">
+    <div style="font-size:36px;margin-bottom:12px">🚪</div>
+    <h3>Logout Karein?</h3>
+    <p>Kya aap wakai logout karna chahte hain?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeLogoutModal()">Cancel</button>
+      <button class="logout-btn" onclick="confirmLogout()">Haan, Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🏥</div>
+      <div>
+        <div class="logo-text">MediCore</div>
+        <div class="logo-sub">Patient Portal</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu</div>
+
+      <div class="nav-item active" onclick="showSection('dashboard', this)">
+        <div class="nav-icon">📊</div>
+        Dashboard
+      </div>
+
+      <div class="nav-item" onclick="showSection('book', this)">
+        <div class="nav-icon">📅</div>
+        Book Appointment
+      </div>
+
+      <div class="nav-item" onclick="showSection('chat', this)">
+        <div class="nav-icon">💬</div>
+        Chat with Doctor
+      </div>
+
+      <div class="nav-item" onclick="showSection('notifications', this)">
+        <div class="nav-icon">🔔</div>
+        Notifications
+        <div class="notif-dot" id="sidebarDot"></div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="userInitial">P</div>
+        <div>
+          <div class="user-name" id="userName">Patient</div>
+          <div class="user-role">Patient Account</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-sub" id="topbarSub">Welcome back</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="currentDate"></div>
+        <div class="notif-btn" onclick="showSection('notifications', null)" title="Notifications">
+          🔔
+          <div class="notif-count" id="notifCount"></div>
+        </div>
+        <button class="logout-btn" onclick="openLogoutModal()">Logout</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="section active" id="sec-dashboard">
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;border-top:3px solid var(--accent)">
+            <div style="font-size:28px;font-family:'Playfair Display',serif;color:var(--accent)" id="dsTotal">—</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px">Total Appointments</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;border-top:3px solid var(--accent4)">
+            <div style="font-size:28px;font-family:'Playfair Display',serif;color:var(--accent4)" id="dsPending">—</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px">Pending</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;border-top:3px solid var(--accent2)">
+            <div style="font-size:28px;font-family:'Playfair Display',serif;color:var(--accent2)" id="dsCompleted">—</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px">Completed</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;border-top:3px solid var(--accent5)">
+            <div style="font-size:28px;font-family:'Playfair Display',serif;color:var(--accent5)" id="dsNotifs">—</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px">Notifications</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent4)"></div>
+              Meri Appointments
+            </div>
+            <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600" onclick="showSection('book',null)">+ New →</span>
+          </div>
+          <div class="card-body">
+            <div class="appt-list" id="myAppointments">
+              <div class="empty"><span class="spinner"></span> Loading...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── BOOK APPOINTMENT ── -->
+      <div class="section" id="sec-book">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Nai Appointment Book Karein
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label>Doctor Select Karein *</label>
+                <select id="bookDoctorId">
+                  <option value="">-- Doctor chunein --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Appointment Date *</label>
+                <input type="date" id="bookDate">
+              </div>
+              <div class="form-group">
+                <label>Appointment Time *</label>
+                <input type="time" id="bookTime">
+              </div>
+              <div class="form-group form-full">
+                <label>Notes (Optional)</label>
+                <textarea id="bookNotes" placeholder="Koi khas baat ya symptoms..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:16px">
+              <button class="btn" id="bookBtn" onclick="bookAppointment()">📅 Appointment Book Karein</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Meri Appointments
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="appt-list" id="bookApptList">
+              <div class="empty"><span class="spinner"></span> Loading...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHAT ── -->
+      <div class="section" id="sec-chat">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent5)"></div>
+              Doctor se Chat Karein
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="doctor-select-row">
+              <select id="chatDoctorId" onchange="loadMessages()">
+                <option value="">-- Doctor chunein --</option>
+              </select>
+              <button class="btn" style="padding:9px 16px;white-space:nowrap" onclick="loadMessages()">🔄 Refresh</button>
+            </div>
+
+            <div class="chat-container">
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-empty">
+                  <div style="font-size:28px">💬</div>
+                  <div>Doctor select karein chat shuru karne ke liye</div>
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Message likhein..." onkeydown="if(event.key==='Enter') sendMessage()">
+                <button class="btn green" onclick="sendMessage()">Send ➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICATIONS ── -->
+      <div class="section" id="sec-notifications">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent3)"></div>
+              Notifications
+            </div>
+            <span style="font-size:12px;color:var(--muted);cursor:pointer" onclick="markAllRead()">Sab read karein</span>
+          </div>
+          <div class="card-body">
+            <div class="notif-list" id="notifList">
+              <div class="empty"><span class="spinner"></span> Loading...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="patient-dashboard.js"></script>
+
+</body>
+</html>

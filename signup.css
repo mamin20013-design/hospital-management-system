@@ -1,0 +1,342 @@
+:root{
+  --bg:#0f1117;
+  --surface:#171923;
+  --surface2:#1f2330;
+  --border:#2b3142;
+  --accent:#4f8ef7;
+  --accent2:#38d9a9;
+  --danger:#ff6b6b;
+  --text:#edf2ff;
+  --muted:#8a93a7;
+  --radius:18px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:absolute;
+  width:700px;
+  height:700px;
+  top:-250px;
+  left:-200px;
+  background:radial-gradient(circle, rgba(79,142,247,0.14), transparent 70%);
+}
+
+body::after{
+  content:'';
+  position:absolute;
+  width:650px;
+  height:650px;
+  bottom:-250px;
+  right:-200px;
+  background:radial-gradient(circle, rgba(56,217,169,0.08), transparent 70%);
+}
+
+.signup-card{
+  width:100%;
+  max-width:480px;
+  background:rgba(23,25,35,0.94);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:38px;
+  z-index:10;
+  position:relative;
+  backdrop-filter:blur(14px);
+}
+
+.logo{
+  width:72px;
+  height:72px;
+  border-radius:20px;
+  margin:0 auto 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+.title{
+  text-align:center;
+  font-size:40px;
+  font-family:'DM Serif Display',serif;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.role-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.role-card{
+  background:var(--surface2);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.role-card:hover{
+  border-color:var(--accent);
+}
+
+.role-card.selected{
+  border-color:var(--accent);
+  background:rgba(79,142,247,0.12);
+}
+
+.role-icon{
+  font-size:24px;
+  margin-bottom:6px;
+}
+
+.role-label{
+  font-size:14px;
+  font-weight:600;
+}
+
+.role-desc{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+.input-wrap{
+  position:relative;
+}
+
+.input-wrap input{
+  width:100%;
+  height:54px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:0 18px;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+
+.input-wrap input:focus{
+  border-color:var(--accent);
+}
+
+.pw-toggle{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+}
+
+.btn-signup,
+.btn-login{
+  width:100%;
+  height:54px;
+  border:none;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.btn-signup{
+  background:linear-gradient(135deg,var(--accent),#357abd);
+  color:#fff;
+  margin-top:10px;
+}
+
+.btn-login{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.btn-signup:hover,
+.btn-login:hover{
+  opacity:0.9;
+}
+
+.selected-role-badge{
+  display:none;
+  background:rgba(79,142,247,0.1);
+  border:1px solid rgba(79,142,247,0.3);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-bottom:18px;
+}
+
+.selected-role-badge.show{
+  display:flex;
+  gap:8px;
+}
+
+.confirm-screen{
+  display:none;
+  flex-direction:column;
+  gap:16px;
+  text-align:center;
+}
+
+.confirm-screen.show{
+  display:flex;
+}
+
+.email-pill{
+  background:rgba(79,142,247,0.12);
+  border:1px solid rgba(79,142,247,0.3);
+  border-radius:30px;
+  padding:8px 20px;
+  color:var(--accent);
+}
+
+.steps{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+}
+
+.step{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.step-num{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:rgba(79,142,247,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.bottom-text{
+  margin-top:22px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.bottom-text a{
+  color:var(--accent2);
+  text-decoration:none;
+}
+
+.toast{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  padding:14px 18px;
+  border-radius:12px;
+  transform:translateY(80px);
+  opacity:0;
+  transition:0.3s;
+}
+
+.toast.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.toast.success{
+  background:#143826;
+  border:1px solid #2ecc71;
+}
+
+.toast.error{
+  background:#3a1818;
+  border:1px solid var(--danger);
+}
+
+.pw-strength{
+  margin-top:8px;
+  height:4px;
+  background:var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  display:none;
+}
+
+.pw-strength-bar{
+  height:100%;
+  width:0%;
+}
+
+.pw-strength-text{
+  font-size:11px;
+  margin-top:5px;
+  display:none;
+}
+
+.spinner{
+  width:16px;
+  height:16px;
+  border:2px solid rgba(255,255,255,0.2);
+  border-top-color:#fff;
+  border-radius:50%;
+  display:inline-block;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@media(max-width:520px){
+
+  .signup-card{
+    padding:28px 22px;
+  }
+
+  .title{
+    font-size:32px;
+  }
+
+  .role-grid{
+    grid-template-columns:1fr;
+  }
+}

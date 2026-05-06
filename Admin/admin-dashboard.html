@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Hospital Dashboard</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="admin-dashboard.css" />
+
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="logo">
+
+        <div class="logo-icon">
+          🏥
+        </div>
+
+        <h2>Hospital</h2>
+
+      </div>
+
+      <div class="menu">
+
+        <a href="#" class="active">
+          📊 Dashboard
+        </a>
+
+        <a href="patients/patients.html">
+          👨‍⚕️ Patients
+        </a>
+
+        <a href="doctors/doctors.html">
+          🩺 Doctors
+        </a>
+
+        <a href="appointments.html">
+          📅 Appointments
+        </a>
+
+        <a href="bill-management/billing.html">
+          💳 Billing
+        </a>
+
+        <a href="#">
+          ⚙️ Settings
+        </a>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+      <div class="topbar">
+
+        <div>
+
+          <h1>
+            Dashboard
+          </h1>
+
+          <p>
+            Hospital Management System Overview
+          </p>
+
+        </div>
+
+        <button
+          class="logout-btn"
+          onclick="logout()"
+        >
+          Logout
+        </button>
+
+      </div>
+
+      <!-- STATS -->
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+
+            <div class="stat-title">
+              Total Patients
+            </div>
+
+            <div class="stat-icon">
+              👨‍⚕️
+            </div>
+
+          </div>
+
+          <div
+            class="stat-value"
+            id="totalPatients"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+
+            <div class="stat-title">
+              Total Doctors
+            </div>
+
+            <div class="stat-icon">
+              🩺
+            </div>
+
+          </div>
+
+          <div
+            class="stat-value"
+            id="totalDoctors"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+
+            <div class="stat-title">
+              Appointments
+            </div>
+
+            <div class="stat-icon">
+              📅
+            </div>
+
+          </div>
+
+          <div class="stat-value">
+            18
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+
+            <div class="stat-title">
+              Revenue
+            </div>
+
+            <div class="stat-icon">
+              💰
+            </div>
+
+          </div>
+
+          <div class="stat-value">
+            $4.8K
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+
+      <section class="section">
+
+        <h2 class="section-title">
+          Quick Actions
+        </h2>
+
+        <div class="actions-grid">
+
+          <a
+            href="patients.html"
+            class="action-card"
+          >
+
+            <div class="action-icon">
+              👨‍⚕️
+            </div>
+
+            <h3>
+              Patients
+            </h3>
+
+            <p>
+              Manage all hospital patients and records
+            </p>
+
+          </a>
+
+          <a
+            href="doctors.html"
+            class="action-card"
+          >
+
+            <div class="action-icon">
+              🩺
+            </div>
+
+            <h3>
+              Doctors
+            </h3>
+
+            <p>
+              Manage doctors and specialization data
+            </p>
+
+          </a>
+
+          <a
+            href="appointments.html"
+            class="action-card"
+          >
+
+            <div class="action-icon">
+              📅
+            </div>
+
+            <h3>
+              Appointments
+            </h3>
+
+            <p>
+              Schedule and manage appointments
+            </p>
+
+          </a>
+
+          <a
+            href="billing.html"
+            class="action-card"
+          >
+
+            <div class="action-icon">
+              💳
+            </div>
+
+            <h3>
+              Billing
+            </h3>
+
+            <p>
+              Handle payments and billing records
+            </p>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- RECENT ACTIVITY -->
+
+      <section class="section">
+
+        <h2 class="section-title">
+          Recent Activity
+        </h2>
+
+        <div class="activity-list">
+
+          <div class="activity-item">
+
+            <div class="activity-badge">
+              👨‍⚕️
+            </div>
+
+            <div>
+
+              <h4>
+                New patient added
+              </h4>
+
+              <p>
+                Patient registration completed successfully
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="activity-item">
+
+            <div class="activity-badge">
+              🩺
+            </div>
+
+            <div>
+
+              <h4>
+                Doctor profile updated
+              </h4>
+
+              <p>
+                Cardiologist department information changed
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="activity-item">
+
+            <div class="activity-badge">
+              📅
+            </div>
+
+            <div>
+
+              <h4>
+                Appointment scheduled
+              </h4>
+
+              <p>
+                New appointment booked for tomorrow
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="./admin-dashboard.js"></script>
+
+</body>
+</html>

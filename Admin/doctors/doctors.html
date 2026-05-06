@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctor Management</title>
+
+  <link rel="stylesheet" href="doctors.css">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <div id="configNotice">
+    ⚠️ Supabase configure nahi hua. File mein
+    <code>SUPABASE_URL</code> aur
+    <code>SUPABASE_ANON_KEY</code>
+    apni values se replace karein.
+  </div>
+
+  <div class="page-header">
+    <h1>Doctor Management</h1>
+    <p>Doctors ki information manage karein</p>
+  </div>
+
+  <div class="container">
+
+    <!-- ADD DOCTOR -->
+    <div class="card">
+      <div class="card-title">
+        <span></span>
+        Naya Doctor Add Karein
+      </div>
+
+      <form id="doctorForm">
+
+        <div class="form-grid">
+
+          <div class="form-group required">
+            <label>Doctor ka Naam</label>
+            <input
+              type="text"
+              id="doctorName"
+              placeholder="Dr. Ahmed Ali"
+            >
+          </div>
+
+          <div class="form-group required">
+            <label>Specialization</label>
+            <input
+              type="text"
+              id="specialization"
+              placeholder="Cardiologist"
+            >
+          </div>
+
+          <div class="form-group required">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              id="doctorPhone"
+              placeholder="0300-1234567"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Available Days</label>
+            <input
+              type="text"
+              id="availableDays"
+              placeholder="Mon, Tue, Wed"
+            >
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn-primary"
+            id="submitBtn"
+          >
+            Doctor Add Karein
+          </button>
+
+          <button
+            type="button"
+            class="btn-secondary"
+            id="resetBtn"
+          >
+            Reset
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- DOCTOR LIST -->
+    <div class="card">
+
+      <div class="card-title">
+        <span></span>
+        Doctors ki List
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Naam ya specialization se dhundein..."
+        >
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Naam</th>
+              <th>Specialization</th>
+              <th>Phone</th>
+              <th>Available Days</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="doctorTable">
+            <tr class="loading-row">
+              <td colspan="6">
+                <span class="spinner"></span>
+                Loading...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="doctors.js"></script>
+
+</body>
+</html>

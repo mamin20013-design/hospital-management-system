@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bill Management</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="billing.css">
+</head>
+
+<body>
+
+  <div class="page-header">
+    <h1>Bill Management</h1>
+    <p>Patients bills generate and manage</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Bills</div>
+      <div class="stat-value blue" id="statTotal">—</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Total Amount</div>
+      <div class="stat-value" id="statAmount">—</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Paid</div>
+      <div class="stat-value green" id="statPaid">—</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Unpaid</div>
+      <div class="stat-value yellow" id="statUnpaid">—</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- FORM -->
+    <div class="card">
+
+      <div class="card-title">
+        <span></span>
+        Create New Bill
+      </div>
+
+      <form id="billForm">
+
+        <div class="form-grid">
+
+          <div class="form-group required">
+            <label>Patient ID</label>
+            <input type="text" id="patientId" placeholder="P-001">
+          </div>
+
+          <div class="form-group required">
+            <label>Patient Name</label>
+            <input type="text" id="patientName" placeholder="Ali Hassan">
+          </div>
+
+          <div class="form-group required">
+            <label>Amount</label>
+            <input type="number" id="amount" placeholder="5000">
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="description" placeholder="Consultation">
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+
+            <select id="billStatus">
+              <option value="unpaid">Unpaid</option>
+              <option value="paid">Paid</option>
+              <option value="partial">Partial</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="billDate">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">
+            Generate Bill
+          </button>
+
+          <button type="button" class="btn-secondary" id="resetBtn">
+            Reset
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+
+      <div class="card-title">
+        <span></span>
+        Bills List
+      </div>
+
+      <div class="toolbar">
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by patient name or ID"
+          >
+        </div>
+
+        <select class="filter-select" id="statusFilter">
+          <option value="all">All</option>
+          <option value="unpaid">Unpaid</option>
+          <option value="paid">Paid</option>
+          <option value="partial">Partial</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient ID</th>
+              <th>Name</th>
+              <th>Amount</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="billTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/bills.js"></script>
+  <script src="./js/app.js"></script>
+
+</body>
+</html>

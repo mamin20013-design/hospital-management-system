@@ -1,0 +1,242 @@
+:root{
+      --bg:#0f1117;
+      --surface:#171923;
+      --surface2:#1f2330;
+      --border:#2b3142;
+      --accent:#4f8ef7;
+      --accent2:#38d9a9;
+      --danger:#ff6b6b;
+      --text:#edf2ff;
+      --muted:#8a93a7;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      min-height:100vh;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:absolute;
+      width:700px; height:700px;
+      background:radial-gradient(circle, rgba(79,142,247,0.14) 0%, transparent 70%);
+      top:-250px; left:-200px;
+      pointer-events:none;
+    }
+
+    body::after{
+      content:'';
+      position:absolute;
+      width:650px; height:650px;
+      background:radial-gradient(circle, rgba(56,217,169,0.08) 0%, transparent 70%);
+      bottom:-250px; right:-200px;
+      pointer-events:none;
+    }
+
+    .login-card{
+      width:100%;
+      max-width:440px;
+      background:rgba(23,25,35,0.94);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:38px;
+      position:relative;
+      z-index:10;
+      backdrop-filter:blur(14px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+
+    .logo{
+      width:72px; height:72px;
+      border-radius:20px;
+      margin:0 auto 24px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:30px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 12px 30px rgba(79,142,247,0.24);
+    }
+
+    .title{
+      text-align:center;
+      font-size:36px;
+      font-family:'DM Serif Display',serif;
+      margin-bottom:8px;
+      background:linear-gradient(135deg, #ffffff, var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:32px;
+    }
+
+    /* Email not confirmed warning */
+    .warn-box{
+      display:none;
+      background:rgba(255,107,107,0.08);
+      border:1px solid rgba(255,107,107,0.35);
+      border-radius:12px;
+      padding:14px 16px;
+      margin-bottom:20px;
+      font-size:13px;
+      color:#ffb3b3;
+      line-height:1.6;
+    }
+    .warn-box.show{ display:block; }
+    .warn-box strong{ color:var(--danger); }
+
+    .form-group{ margin-bottom:18px; }
+
+    .form-group label{
+      display:block;
+      margin-bottom:8px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .input-wrap{ position:relative; }
+
+    .input-wrap input{
+      width:100%;
+      height:54px;
+      background:var(--surface2);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:0 18px;
+      color:var(--text);
+      font-size:15px;
+      outline:none;
+      transition:0.25s;
+      font-family:'DM Sans',sans-serif;
+    }
+
+    .input-wrap input::placeholder{ color:#6f7990; }
+
+    .input-wrap input:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 4px rgba(79,142,247,0.12);
+    }
+
+    .pw-toggle{
+      position:absolute;
+      right:16px; top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      color:var(--muted);
+      font-size:16px;
+      user-select:none;
+      transition:color 0.2s;
+    }
+    .pw-toggle:hover{ color:var(--text); }
+
+    .btn-login{
+      width:100%;
+      height:54px;
+      border:none;
+      border-radius:14px;
+      margin-top:8px;
+      background:linear-gradient(135deg, var(--accent), #357abd);
+      color:#fff;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      font-family:'DM Sans',sans-serif;
+    }
+
+    .btn-login:hover{ opacity:0.92; transform:translateY(-1px); }
+    .btn-login:disabled{ opacity:0.55; cursor:not-allowed; transform:none; }
+
+    .bottom-text{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .bottom-text a{
+      color:var(--accent2);
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* Redirect overlay */
+    .redirect-overlay{
+      display:none;
+      position:fixed; inset:0;
+      background:rgba(10,12,18,0.92);
+      z-index:200;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:16px;
+    }
+    .redirect-overlay.show{ display:flex; }
+    .redirect-overlay .big-icon{ font-size:56px; }
+    .redirect-overlay h2{
+      font-family:'DM Serif Display',serif;
+      font-size:26px;
+      background:linear-gradient(135deg,#fff,var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .redirect-overlay p{ color:var(--muted); font-size:14px; }
+    .redirect-spinner{
+      width:32px; height:32px;
+      border:3px solid rgba(79,142,247,0.2);
+      border-top-color:var(--accent);
+      border-radius:50%;
+      animation:spin .8s linear infinite;
+    }
+
+    .toast{
+      position:fixed;
+      right:24px; bottom:24px;
+      padding:14px 18px;
+      border-radius:12px;
+      font-size:14px; font-weight:500;
+      z-index:999;
+      transform:translateY(80px);
+      opacity:0;
+      transition:0.3s;
+      max-width:320px;
+    }
+    .toast.show{ transform:translateY(0); opacity:1; }
+    .toast.success{ background:#143826; border:1px solid #2ecc71; color:#8ff0b8; }
+    .toast.error{ background:#3a1818; border:1px solid var(--danger); color:#ffb3b3; }
+    .toast.info{ background:#0d1f3a; border:1px solid var(--accent); color:#a8c7ff; }
+
+    .spinner{
+      width:16px; height:16px;
+      border:2px solid rgba(255,255,255,0.2);
+      border-top-color:#fff;
+      border-radius:50%;
+      display:inline-block;
+      vertical-align:middle;
+      margin-right:8px;
+      animation:spin .7s linear infinite;
+    }
+
+    @keyframes spin{ to{ transform:rotate(360deg); } }
+
+    @media(max-width:520px){
+      body{ padding:18px; }
+      .login-card{ padding:28px 22px; }
+      .title{ font-size:28px; }
+    }

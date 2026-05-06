@@ -1,0 +1,57 @@
+:root{
+  --bg:#0f1117;
+  --surface:#1a1d27;
+  --surface2:#22263a;
+  --border:#2e3248;
+
+  --accent:#4f8ef7;
+  --accent2:#38d9a9;
+  --accent3:#ff8c5a;
+
+  --danger:#ff6b6b;
+  --warning:#f0b14a;
+
+  --text:#e8eaf6;
+  --muted:#6b7280;
+
+  --radius:14px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,
+input,
+select,
+textarea{
+  font-family:'DM Sans',sans-serif;
+}
+
+a{
+  text-decoration:none;
+}
+
+.spinner{
+  display:inline-block;
+  width:16px;
+  height:16px;
+  border:2px solid rgba(255,255,255,0.2);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}

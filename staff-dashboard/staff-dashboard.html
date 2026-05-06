@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Staff Dashboard </title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="staff-dashboard.css">
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box">
+    <div style="font-size:40px;margin-bottom:12px">🚪</div>
+    <h3>Logout Karein?</h3>
+    <p>Kya aap wakai logout karna chahte hain?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('logoutModal')">Cancel</button>
+      <button class="btn red" onclick="confirmLogout()">Haan, Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="mobile-toggle" onclick="toggleSidebar()">☰</div>
+
+<div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">👔</div>
+      <div>
+        <div class="logo-text">MediCore</div>
+        <div class="logo-sub">Staff Portal</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <div class="nav-item active" onclick="nav('dashboard',this)">
+        <div class="nav-icon">📊</div>Dashboard
+      </div>
+
+      <div class="nav-item" onclick="nav('profile',this)">
+        <div class="nav-icon">👤</div>My Profile
+      </div>
+
+      <div class="nav-section-label">Work</div>
+
+      <div class="nav-item" onclick="nav('tasks',this)">
+        <div class="nav-icon">✅</div>My Tasks
+        <span class="nav-badge" id="taskBadge">0</span>
+      </div>
+
+      <div class="nav-item" onclick="nav('appointments',this)">
+        <div class="nav-icon">📅</div>Appointments
+      </div>
+
+      <div class="nav-item" onclick="nav('patients',this)">
+        <div class="nav-icon">🧑‍⚕️</div>Patients
+      </div>
+
+      <div class="nav-section-label">Communication</div>
+
+      <div class="nav-item" onclick="nav('messages',this)">
+        <div class="nav-icon">💬</div>Messages
+        <span class="nav-badge" id="msgBadge" style="display:none">!</span>
+      </div>
+
+      <div class="nav-item" onclick="nav('notices',this)">
+        <div class="nav-icon">📢</div>Notice Board
+      </div>
+
+      <div class="nav-section-label">Schedule</div>
+
+      <div class="nav-item" onclick="nav('shifts',this)">
+        <div class="nav-icon">🕐</div>My Shifts
+      </div>
+
+      <div class="nav-item" onclick="nav('attendance',this)">
+        <div class="nav-icon">📋</div>Attendance
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card" onclick="nav('profile',null)">
+        <div class="user-avatar" id="sidebarInitial">S</div>
+        <div>
+          <div class="user-name" id="sidebarName">Staff Member</div>
+          <div class="user-role">👔 Staff</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div>
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          <div class="topbar-sub" id="topbarSub">Aaj ka overview</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-chip" id="currentDate"></div>
+        <div class="shift-badge" id="shiftBadge">🟢 On Duty</div>
+        <div class="icon-btn" onclick="nav('notices',null)" title="Notices">
+          📢<div class="badge-dot" id="noticeDot"></div>
+        </div>
+        <button class="logout-btn" onclick="openModal('logoutModal')">Logout</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ══════════ DASHBOARD ══════════ -->
+      <div class="section active" id="sec-dashboard">
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card orange">
+            <div class="stat-val" id="dsTasks">—</div>
+            <div class="stat-label">Pending Tasks</div>
+            <div class="stat-icon">✅</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-val" id="dsAppts">—</div>
+            <div class="stat-label">Aaj Ki Appointments</div>
+            <div class="stat-icon">📅</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-val" id="dsPatients">—</div>
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-icon">🧑‍⚕️</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-val" id="dsShift">—</div>
+            <div class="stat-label">Aaj Ki Shift</div>
+            <div class="stat-icon">🕐</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-val" id="dsAttend">—</div>
+            <div class="stat-label">Is Maah Haazri</div>
+            <div class="stat-icon">📋</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Quick Actions
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions">
+              <div class="qa-btn" onclick="nav('tasks',null)">
+                <div class="qa-icon">✅</div>
+                <div class="qa-label">New Task</div>
+              </div>
+              <div class="qa-btn" onclick="nav('appointments',null)">
+                <div class="qa-icon">📅</div>
+                <div class="qa-label">Appointments</div>
+              </div>
+              <div class="qa-btn" onclick="nav('patients',null)">
+                <div class="qa-icon">🧑‍⚕️</div>
+                <div class="qa-label">Patients</div>
+              </div>
+              <div class="qa-btn" onclick="nav('messages',null)">
+                <div class="qa-icon">💬</div>
+                <div class="qa-label">Messages</div>
+              </div>
+              <div class="qa-btn" onclick="nav('attendance',null)">
+                <div class="qa-icon">📋</div>
+                <div class="qa-label">Attendance</div>
+              </div>
+              <div class="qa-btn" onclick="nav('shifts',null)">
+                <div class="qa-icon">🕐</div>
+                <div class="qa-label">My Shifts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Tasks -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" id="dashGrid">
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="dot" style="background:var(--accent2)"></div>
+                Aaj Ke Tasks
+              </div>
+              <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600" onclick="nav('tasks',null)">Sab →</span>
+            </div>
+            <div class="card-body">
+              <div class="task-list" id="dashTaskList">
+                <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="dot" style="background:var(--accent4)"></div>
+                Aaj Ki Appointments
+              </div>
+              <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600" onclick="nav('appointments',null)">Sab →</span>
+            </div>
+            <div class="card-body">
+              <div id="dashApptList">
+                <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Notices -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent3)"></div>
+              Latest Notices
+            </div>
+            <span style="font-size:12px;color:var(--accent);cursor:pointer;font-weight:600" onclick="nav('notices',null)">Sab →</span>
+          </div>
+          <div class="card-body" id="dashNotices">
+            <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ PROFILE ══════════ -->
+      <div class="section" id="sec-profile">
+
+        <!-- Header -->
+        <div class="profile-header">
+          <div class="profile-avatar-lg" id="profileAvatarLg">S</div>
+          <div>
+            <div class="profile-name" id="profileName">Staff Member</div>
+            <div class="profile-role-tag">👔 Hospital Staff</div>
+            <div class="profile-meta">
+              <div class="profile-meta-item">Email: <span id="profileEmail">—</span></div>
+              <div class="profile-meta-item">Employee ID: <span id="profileEmpId">—</span></div>
+              <div class="profile-meta-item">Department: <span id="profileDept">—</span></div>
+              <div class="profile-meta-item">Joining: <span id="profileJoining">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Profile Edit Karein
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profName" placeholder="Apna naam">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="profPhone" placeholder="03XX-XXXXXXX">
+              </div>
+              <div class="form-group">
+                <label>Department</label>
+                <select id="profDept">
+                  <option value="">-- Select --</option>
+                  <option>Emergency</option>
+                  <option>OPD</option>
+                  <option>ICU</option>
+                  <option>Lab</option>
+                  <option>Pharmacy</option>
+                  <option>Reception</option>
+                  <option>Administration</option>
+                  <option>Housekeeping</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" id="profEmpId" placeholder="EMP-001">
+              </div>
+              <div class="form-group">
+                <label>CNIC</label>
+                <input type="text" id="profCnic" placeholder="XXXXX-XXXXXXX-X">
+              </div>
+              <div class="form-group">
+                <label>Emergency Contact</label>
+                <input type="tel" id="profEmergency" placeholder="03XX-XXXXXXX">
+              </div>
+              <div class="form-group form-full">
+                <label>Address</label>
+                <textarea id="profAddress" placeholder="Ghar ka pata"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <button class="btn" onclick="saveProfile()">💾 Profile Save Karein</button>
+              <button class="btn blue" onclick="changePassword()">🔒 Password Change</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Performance Summary
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat-card green">
+                <div class="stat-val" id="perfTasksDone">0</div>
+                <div class="stat-label">Tasks Complete</div>
+              </div>
+              <div class="stat-card orange">
+                <div class="stat-val" id="perfPresent">0</div>
+                <div class="stat-label">Days Present</div>
+              </div>
+              <div class="stat-card blue">
+                <div class="stat-val" id="perfAppts">0</div>
+                <div class="stat-label">Appointments Handled</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ TASKS ══════════ -->
+      <div class="section" id="sec-tasks">
+
+        <!-- Add Task -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Naya Task Add Karein
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label>Task Title *</label>
+                <input type="text" id="taskTitle" placeholder="Task ka naam likhein...">
+              </div>
+              <div class="form-group">
+                <label>Priority</label>
+                <select id="taskPriority">
+                  <option value="high">🔴 High</option>
+                  <option value="med" selected>🟡 Medium</option>
+                  <option value="low">🟢 Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Due Date</label>
+                <input type="date" id="taskDate">
+              </div>
+              <div class="form-group form-full">
+                <label>Notes</label>
+                <textarea id="taskNotes" placeholder="Task ke baare mein kuch aur..." style="min-height:70px"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:14px">
+              <button class="btn" onclick="addTask()">+ Task Add Karein</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Mere Sare Tasks
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn sm" onclick="filterTasks('all')"    id="tf-all"    style="opacity:1">Sab</button>
+              <button class="btn sm blue" onclick="filterTasks('open')"   id="tf-open"  style="opacity:0.5">Pending</button>
+              <button class="btn sm green" onclick="filterTasks('done')"   id="tf-done"  style="opacity:0.5">Done</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="task-list" id="allTaskList">
+              <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ APPOINTMENTS ══════════ -->
+      <div class="section" id="sec-appointments">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent4)"></div>
+              Appointments List
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="date" id="apptDateFilter"
+                style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+                       padding:6px 10px;color:var(--text);font-family:'Outfit',sans-serif;font-size:12px;outline:none"
+                onchange="loadAppointments()">
+              <button class="btn sm" onclick="loadAppointments()">🔄</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="apptTbody">
+                  <tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">
+                    <span class="spinner" style="border-top-color:var(--accent)"></span> Loading...
+                  </td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ PATIENTS ══════════ -->
+      <div class="section" id="sec-patients">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Patients Directory
+            </div>
+            <input type="text" id="patientSearch"
+              placeholder="🔍 Search..."
+              oninput="filterPatients(this.value)"
+              style="background:var(--surface2);border:1px solid var(--border);
+                     border-radius:8px;padding:7px 12px;color:var(--text);
+                     font-family:'Outfit',sans-serif;font-size:13px;outline:none;width:180px">
+          </div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Naam</th>
+                    <th>Phone</th>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="patientTbody">
+                  <tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">
+                    <span class="spinner" style="border-top-color:var(--accent)"></span> Loading...
+                  </td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ MESSAGES ══════════ -->
+      <div class="section" id="sec-messages">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent5)"></div>
+              Messages
+            </div>
+          </div>
+          <div class="card-body">
+
+            <div style="display:grid;grid-template-columns:260px 1fr;gap:16px;height:460px" id="chatLayout">
+
+              <!-- Contacts -->
+              <div style="border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;display:flex;flex-direction:column">
+                <div style="padding:12px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px">
+                  Contacts
+                </div>
+                <div style="flex:1;overflow-y:auto" id="contactList">
+                  <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+                </div>
+              </div>
+
+              <!-- Chat Area -->
+              <div style="display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden">
+                <div id="chatHeader" style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--surface2)">
+                  <span style="font-size:20px">💬</span>
+                  <span style="font-size:13px;color:var(--muted)">Contact select karein</span>
+                </div>
+                <div id="chatMsgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)">
+                  <div class="empty" style="margin:auto">
+                    <div style="font-size:28px">💬</div>
+                    <div>Kisi se baat karein</div>
+                  </div>
+                </div>
+                <div style="padding:10px;border-top:1px solid var(--border);display:flex;gap:8px">
+                  <input type="text" id="chatInput"
+                    placeholder="Message likhein..."
+                    onkeydown="if(event.key==='Enter') sendMsg()"
+                    style="flex:1;background:var(--surface2);border:1px solid var(--border);
+                           border-radius:var(--radius-sm);padding:10px 14px;
+                           color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;outline:none">
+                  <button class="btn" style="padding:10px 16px" onclick="sendMsg()">➤</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ NOTICES ══════════ -->
+      <div class="section" id="sec-notices">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent3)"></div>
+              Notice Board
+            </div>
+            <span style="font-size:12px;color:var(--muted)">Sab staff ke liye notices</span>
+          </div>
+          <div class="card-body" id="noticeList">
+            <div class="empty"><span class="spinner" style="border-top-color:var(--accent)"></span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ SHIFTS ══════════ -->
+      <div class="section" id="sec-shifts">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Is Hafte Ki Shifts
+            </div>
+            <div class="shift-badge">Current: <span id="currentShiftLabel">—</span></div>
+          </div>
+          <div class="card-body">
+            <div class="shift-timeline" id="shiftTimeline"></div>
+          </div>
+        </div>
+
+        <!-- Shift Stats -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Shift Summary — Is Maah
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat-card orange">
+                <div class="stat-val">8</div>
+                <div class="stat-label">Morning Shifts</div>
+              </div>
+              <div class="stat-card purple">
+                <div class="stat-val">6</div>
+                <div class="stat-label">Evening Shifts</div>
+              </div>
+              <div class="stat-card blue">
+                <div class="stat-val">4</div>
+                <div class="stat-label">Night Shifts</div>
+              </div>
+              <div class="stat-card green">
+                <div class="stat-val">4</div>
+                <div class="stat-label">Off Days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══════════ ATTENDANCE ══════════ -->
+      <div class="section" id="sec-attendance">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent2)"></div>
+              Is Maah Ki Haazri — <span id="attendMonth"></span>
+            </div>
+            <div style="display:flex;gap:12px;font-size:12px;align-items:center">
+              <span style="color:var(--accent2)">● Present</span>
+              <span style="color:var(--accent3)">● Absent</span>
+              <span style="color:var(--accent)">● Leave</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Day labels -->
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px">
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Sun</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Mon</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Tue</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Wed</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Thu</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Fri</div>
+              <div style="text-align:center;font-size:10px;color:var(--muted);font-weight:700">Sat</div>
+            </div>
+            <div class="att-grid" id="attGrid"></div>
+            <div class="stats-grid" style="margin-top:18px">
+              <div class="stat-card green">
+                <div class="stat-val" id="attPresent">—</div>
+                <div class="stat-label">Present Days</div>
+              </div>
+              <div class="stat-card red">
+                <div class="stat-val" id="attAbsent">—</div>
+                <div class="stat-label">Absent Days</div>
+              </div>
+              <div class="stat-card orange">
+                <div class="stat-val" id="attLeave">—</div>
+                <div class="stat-label">Leave Days</div>
+              </div>
+              <div class="stat-card blue">
+                <div class="stat-val" id="attPct">—</div>
+                <div class="stat-label">Attendance %</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mark Today -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="dot" style="background:var(--accent)"></div>
+              Aaj Ki Haazri
+            </div>
+          </div>
+          <div class="card-body" style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn green" onclick="markAttendance('present')">✅ Present Mark Karein</button>
+            <button class="btn" onclick="markAttendance('leave')">🟡 Leave Apply Karein</button>
+            <button class="btn red" onclick="markAttendance('absent')" style="opacity:0.7">❌ Absent</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="staff-dashboard.js"></script>
+</body>
+</html>

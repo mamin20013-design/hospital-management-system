@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doctor-dashboard.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- APPOINTMENT MODAL -->
+<div class="modal-overlay" id="apt-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Appointment</div>
+      <button class="modal-close" onclick="closeModal('apt-modal')">×</button>
+    </div>
+    <div class="field">
+      <label>Patient Name</label>
+      <input type="text" id="m-patient" placeholder="Patient full name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="m-date">
+      </div>
+      <div class="field">
+        <label>Time</label>
+        <input type="time" id="m-time">
+      </div>
+    </div>
+    <div class="field">
+      <label>Visit Type</label>
+      <select id="m-type">
+        <option>General Checkup</option>
+        <option>Follow-up</option>
+        <option>Emergency</option>
+        <option>Consultation</option>
+        <option>Lab Review</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Notes</label>
+      <textarea id="m-notes" placeholder="Optional notes..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('apt-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addAppointment()">Add Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- PATIENT MODAL -->
+<div class="modal-overlay" id="patient-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add New Patient</div>
+      <button class="modal-close" onclick="closeModal('patient-modal')">×</button>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="pm-name" placeholder="Patient name">
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input type="number" id="pm-age" placeholder="Age">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Gender</label>
+        <select id="pm-gender">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Blood Group</label>
+        <select id="pm-blood">
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="pm-phone" placeholder="+92 xxx xxxxxxx">
+    </div>
+    <div class="field">
+      <label>Medical History</label>
+      <textarea id="pm-history" placeholder="Any known conditions, allergies..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('patient-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addPatient()">Add Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🩺</div>
+      <div class="logo-text">
+        MediDoc
+        <span>Doctor Portal</span>
+      </div>
+    </div>
+
+    <div class="nav-label">Menu</div>
+    <button class="nav-item active" onclick="navigate('dashboard', this)">
+      <span class="icon">📊</span> Dashboard
+    </button>
+    <button class="nav-item" onclick="navigate('profile', this)">
+      <span class="icon">👤</span> My Profile
+    </button>
+    <button class="nav-item" onclick="navigate('appointments', this)">
+      <span class="icon">📅</span> Appointments
+    </button>
+    <button class="nav-item" onclick="navigate('patients', this)">
+      <span class="icon">👥</span> Patients
+    </button>
+    <button class="nav-item" onclick="navigate('chat', this)">
+      <span class="icon">💬</span> Chat
+    </button>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="logout()">
+        <span class="icon">🚪</span> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="topbar-avatar" id="topbar-avatar">DR</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div class="page active" id="page-dashboard">
+
+        <div class="grid-3" style="margin-bottom:20px">
+          <div class="stat-card blue">
+            <div class="stat-value" id="stat-today">0</div>
+            <div class="stat-label">Today's Appointments</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-value" id="stat-patients">0</div>
+            <div class="stat-label">Total Patients</div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-label">Pending Appointments</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Today's schedule -->
+          <div class="card">
+            <div class="card-title"><span class="icon">🕐</span> Today's Schedule</div>
+            <div id="today-schedule"></div>
+          </div>
+
+          <!-- Recent patients -->
+          <div class="card">
+            <div class="card-title"><span class="icon">🏥</span> Recent Patients</div>
+            <div id="recent-patients"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== PROFILE PAGE ===== -->
+      <div class="page" id="page-profile">
+        <div class="card">
+          <div class="card-title"><span class="icon">✏️</span> Edit Profile</div>
+          <div class="field-row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" id="p-name" placeholder="Dr. Ahmed Khan">
+            </div>
+            <div class="field">
+              <label>Specialization</label>
+              <select id="p-spec">
+                <option value="">Select Specialization</option>
+                <option>Cardiologist</option>
+                <option>Dermatologist</option>
+                <option>General Physician</option>
+                <option>Neurologist</option>
+                <option>Pediatrician</option>
+                <option>Orthopedic</option>
+                <option>Gynecologist</option>
+                <option>Ophthalmologist</option>
+                <option>ENT Specialist</option>
+                <option>Psychiatrist</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" id="p-phone" placeholder="+92 xxx xxxxxxx">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="p-email" placeholder="doctor@hospital.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>Hospital / Clinic</label>
+            <input type="text" id="p-hospital" placeholder="Hospital or clinic name">
+          </div>
+          <div class="field">
+            <label>Bio</label>
+            <textarea id="p-bio" placeholder="Brief introduction about yourself and your practice..."></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Experience (years)</label>
+              <input type="number" id="p-exp" placeholder="10">
+            </div>
+            <div class="field">
+              <label>Consultation Fee (PKR)</label>
+              <input type="number" id="p-fee" placeholder="2000">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+        </div>
+
+        <!-- Profile preview -->
+        <div class="card" id="profile-preview-card" style="display:none">
+          <div class="card-title"><span class="icon">👁️</span> Profile Preview</div>
+          <div class="profile-display">
+            <div class="avatar-lg" id="p-avatar-preview">DR</div>
+            <div>
+              <div class="name" id="p-preview-name">—</div>
+              <div class="spec" id="p-preview-spec">—</div>
+              <div class="bio"  id="p-preview-bio">—</div>
+              <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">
+                <span style="font-size:12px;color:var(--muted)" id="p-preview-hospital">—</span>
+                <span style="font-size:12px;color:var(--muted)" id="p-preview-exp">—</span>
+                <span style="font-size:12px;color:var(--success);font-weight:600" id="p-preview-fee">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== APPOINTMENTS PAGE ===== -->
+      <div class="page" id="page-appointments">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterApts('all',this)">All</button>
+            <button class="filter-btn" onclick="filterApts('confirmed',this)">Confirmed</button>
+            <button class="filter-btn" onclick="filterApts('pending',this)">Pending</button>
+            <button class="filter-btn" onclick="filterApts('done',this)">Done</button>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('apt-modal')">+ New Appointment</button>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <table class="apt-table" id="apt-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Date & Time</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="apt-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PATIENTS PAGE ===== -->
+      <div class="page" id="page-patients">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <input type="text" id="patient-search" placeholder="🔍  Search patients..."
+            style="padding:9px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:14px;width:260px;outline:none"
+            oninput="renderPatients()">
+          <button class="btn btn-primary" onclick="openModal('patient-modal')">+ Add Patient</button>
+        </div>
+        <div class="patient-grid" id="patient-grid"></div>
+      </div>
+
+      <!-- ===== CHAT PAGE ===== -->
+      <div class="page" id="page-chat">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="chat-layout">
+            <!-- Contacts -->
+            <div class="chat-contacts" id="chat-contacts"></div>
+            <!-- Window -->
+            <div class="chat-window">
+              <div class="chat-header">
+                <div class="avatar" id="chat-hdr-avatar" style="width:32px;height:32px;font-size:11px">?</div>
+                <div>
+                  <div class="ch-name" id="chat-hdr-name">Select a patient</div>
+                  <div class="ch-status" id="chat-hdr-status">● Online</div>
+                </div>
+              </div>
+              <div class="chat-messages" id="chat-messages"></div>
+              <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..."
+                  onkeydown="if(event.key==='Enter') sendMessage()">
+                <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+
+<!-- ========================= SUPABASE ========================= -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="doctor-dashboard.js"></script>
+
+</body>
+</html>
